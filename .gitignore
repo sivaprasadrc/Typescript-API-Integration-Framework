@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Downloaded/generated data
+RawData/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Logs
+*.log
+
+# IDE settings
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
