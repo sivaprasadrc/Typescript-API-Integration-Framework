@@ -1,0 +1,98 @@
+press ctrl+` for terminal
+npm init -y
+npm install axios
+npm install --save-dev typescript @types/node
+npx tsc --init
+npx tsc --noEmit
+node .\axiosExperimental.ts
+
+
+
+
+
+axios Format
+axios.get(url, config);
+
+
+
+
+
+
+Status	Meaning	Framework behaviour
+200	OK	Process response
+201	Created	Resource created
+204	No Content	No response body
+400	Bad Request	Client-side request issue
+401	Unauthorized	Authentication issue
+403	Forbidden	Permission issue
+404	Not Found	Resource unavailable
+429	Too Many Requests	Consider retry/backoff
+500	Internal Server Error	Server-side failure
+503	Service Unavailable	Potential temporary failure
+
+My downloader  has:
+- Dynamic PDF URL generation.
+- Sequential downloading.
+- Folder creation.
+- Existing-file deduplication.
+- Basic PDF validation.
+- Automatic retry by downloading invalid existing files.
+- 404 handling and clean process termination.
+One important engineering lesson from this: when using streaming HTTP responses, handle both successful and unsuccessful response streams.
+
+Area	What demonstrating
+TypeScript	Type safety and modular design
+Axios	HTTP communication
+Reusable utilities	Code reuse
+File handling	Streams and filesystem operations
+Error handling	HTTP errors and 404 handling
+Validation	PDF signature validation
+Architecture	Separation of services, requests and HTTP clients
+
+
+
+
+**********************Future Scope********************************************
+Yes. That's the direction we're designing it towards.
+
+framework should eventually support multiple APIs with different:
+- Base URLs and endpoint paths.
+- HTTP methods (GET, POST, PUT, DELETE, etc.).
+- Headers and authentication.
+- Query parameters and dynamic URL path parameters.
+- Request payloads (JSON, form data, etc.).
+- Response types (JSON, PDF, images, binary files, etc.).
+- Response handling (save to file, parse JSON, extract data, etc.).
+
+src/
+├── config/
+│   └── GetRequestConfig.ts
+├── http/
+│   ├── GetClient.ts
+│   ├── PostClient.ts
+│   └── ...
+├── requests/
+│   ├── PdfRequest.ts
+│   ├── UserRequest.ts
+│   └── ApplicationRequest.ts
+├── services/
+│   ├── PdfDownloader.ts
+│   ├── UserService.ts
+│   └── ApplicationService.ts
+├── Runners/
+│   ├── downloadPdfRunner.ts
+│   └── userRunner.ts
+└── utils/
+    ├── delay.ts
+    └── fileUtils.ts
+
+
+    export interface ApiRequestConfig {
+    method: "GET" | "POST" | "PUT" | "DELETE";
+    url: string;
+    headers?: Record<string, string>;
+    params?: Record<string, unknown>;
+    data?: unknown;
+    responseType?: "json" | "stream" | "arraybuffer" | "text";
+    }
+****************************************************************************    
