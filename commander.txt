@@ -96,3 +96,103 @@ src/
     responseType?: "json" | "stream" | "arraybuffer" | "text";
     }
 ****************************************************************************    
+Interview-ready answer
+"I chose TypeScript because my goal was to build a reusable API integration framework rather than a one-time API script.
+
+As the framework grows to support multiple APIs, HTTP methods, request configurations, headers, payloads and response types, maintaining consistent data structures becomes important.
+
+TypeScript provides static type checking, interfaces and better IDE support. These help catch certain errors during development, improve code readability and make refactoring safer.
+
+JavaScript is perfectly capable of building this framework too, but I felt TypeScript would provide better maintainability as the codebase grows."
+If the interviewer asks: Why not JavaScript with JSDoc?
+You can say:
+
+"JavaScript with JSDoc is also a valid approach. However, TypeScript provides a more integrated type system, particularly when defining reusable interfaces and contracts across multiple modules."
+Connect it to your actual project
+For example, you defined:
+export interface GetRequestConfig {
+    url: string;
+    headers?: Record<string, string>;
+    responseType?: 'json' | 'stream' | 'arraybuffer' | 'text';
+}
+This establishes a contract for the HTTP client.
+
+If another developer uses this client, their IDE can guide them on the expected configuration and TypeScript can catch incompatible values during type checking.
+My advice
+Remember this one sentence:
+
+"I chose TypeScript for maintainability, type safety and scalability as the framework evolves, not because JavaScript is incapable of doing the same job."
+
+That's a technically sound answer, and you can defend it with your actual implementation.
+***********************************************************************************************
+Linkedin
+1. Skills you can add now
+These are supported by what you've implemented.
+LinkedIn skill	Evidence from your project
+TypeScript	Typed functions and interfaces
+Node.js	Runtime and filesystem operations
+REST APIs	HTTP GET integration
+Axios	HTTP request handling
+API Integration	Connecting to an external API
+Asynchronous Programming	Async/await and Promises
+File Handling	PDF downloading and file management
+Node.js Streams	Streaming PDF responses
+Error Handling	HTTP errors and 404 handling
+Git	Source control
+GitHub	Repository management
+Software Design	Modular project structure
+
+2. Skills to add as the framework develops
+These will strengthen your SDE profile.
+Skill	What you should implement
+API Design	Reusable request configuration
+Object-Oriented Programming	Where appropriate, reusable abstractions
+Type Safety	Stronger TypeScript contracts
+Design Patterns	Appropriate reusable patterns
+Authentication	Token-based authentication
+Database Management	Store extracted data
+Unit Testing	Test individual modules
+Integration Testing	Test API interactions
+Logging and Monitoring	Centralized execution logs
+CI/CD	Automated GitHub workflows
+
+*******************************************************
+3. Future AI project skills
+Your larger project may eventually introduce:
+- Python
+- Data Engineering
+- PDF Processing
+- Optical Character Recognition (OCR)
+- PostgreSQL
+- Vector Databases
+- Information Retrieval
+- Natural Language Processing
+- Retrieval-Augmented Generation (RAG)
+- AI Agent Development
+************************************************************
+Skills
+TypeScript
+Node.js
+REST APIs
+Axios
+API Integration
+Asynchronous Programming
+Git
+GitHub
+File Handling
+Software Design
+***************************************************************
+In Ressume
+### TypeScript API Integration & Data Acquisition Framework
+**Technologies:** TypeScript, Node.js, Axios, Git, GitHub
+
+- Designed and developed a modular API integration framework using TypeScript and Node.js for automated data acquisition from external APIs.
+- Implemented reusable HTTP GET request handling using Axios, with configurable request parameters and response types.
+- Developed dynamic URL construction to support parameterized document retrieval.
+- Implemented streaming-based PDF downloads using Node.js streams to handle binary responses efficiently.
+- Built reusable file utilities for directory creation, file naming, PDF signature validation and existing-file detection.
+- Implemented asynchronous execution, request delays and HTTP error handling, including handling of 404 responses.
+- Organized the codebase into modular components separating HTTP communication, request construction, business logic and utility functions.
+
+
+
